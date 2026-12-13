@@ -1,96 +1,41 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scolarix — Fiche de Cours & Exercices</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .box { background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
-        .texte { white-space: pre-line; font-size: 1.05rem; margin-top: 1rem; color: var(--text); }
-        .corrige { display: none; background: #f8fafc; border: 1px solid #cbd5e1; padding: 1.2rem; border-radius: 10px; margin-top: 1rem; white-space: pre-line; }
-    </style>
-</head>
-<body>
-
-    <header class="navbar">
-        <a href="index.html" class="logo">🎓 Scolarix</a>
-        <div style="display:flex; gap:0.8rem;">
-            <a href="index.html" class="btn-sm" style="background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1;">← Tous les cours</a>
-            <a href="visio.html" class="btn-primary">Aide en visio</a>
-        </div>
-    </header>
-
-    <main class="container" style="max-width: 900px;" id="zoneCours">
-        <p style="text-align:center; padding:3rem; color:var(--text-muted);">Chargement du chapitre...</p>
-    </main>
-
-    <footer>
-        <div class="footer-bottom" style="border:none; padding-top:0; justify-content:center;">
-            <span>© 2026 Scolarix — Tous droits réservés | Contact : contact.scolarix@gmail.com</span>
-        </div>
-    </footer>
-
-    <script type="module">
-        import { initializeApp } from "https://gstatic.com";
-        import { getFirestore, doc, getDoc } from "https://gstatic.com";
-
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script>
         const firebaseConfig = {
             apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
-            authDomain: "://firebaseapp.com",
+            authDomain: "https://firebaseapp.com",
             projectId: "scolarix-f3eaa",
             storageBucket: "scolarix-f3eaa.firebasestorage.app",
             messagingSenderId: "272463666273",
             appId: "1:272463666273:web:18c8f988d994e483361e20"
         };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        const id = new URLSearchParams(window.location.search).get("id");
+        const zone = document.getElementById("zoneCours");
 
-        async function afficherLeCours() {
-            const id = new URLSearchParams(window.location.search).get("id");
-            const zone = document.getElementById("zoneCours");
-            if (!id) {
-                zone.innerHTML = `<div class="box"><h2>Aucun cours sélectionné</h2><br><a href="index.html" class="btn-primary">Retour à l'accueil</a></div>`;
-                return;
-            }
+        if (id) {
+            db.collection("cours").doc(id).get().then((snap) => {
+                if (!snap.exists) {
+                    zone.innerHTML = `<div class="box"><h2>Cours introuvable</h2></div>`;
+                    return;
+                }
+                const c = snap.data();
+                document.title = "Scolarix — " + c.titre;
+                const blocPdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `
+                    <div class="box" style="background:#fffbeb; border-color:#fde68a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                        <div><strong>⏱️ Contrôle blanc en PDF</strong><p style="font-size:0.9rem; color:#78350f;">Télécharge et imprime l'évaluation.</p></div>
+                        <a href="${c.lienpdf}" target="_blank" class="btn-primary" style="background:#d97706;">📄 Télécharger le PDF</a>
+                    </div>` : "";
 
-            const snap = await getDoc(doc(db, "cours", id));
-            if (!snap.exists()) {
-                zone.innerHTML = `<div class="box"><h2>Cours introuvable</h2><br><a href="index.html" class="btn-primary">Retour à l'accueil</a></div>`;
-                return;
-            }
-
-            const c = snap.data();
-            document.title = "Scolarix — " + c.titre;
-
-            const blocPdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `
-                <div class="box" style="background:#fffbeb; border-color:#fde68a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-                    <div><strong>⏱️ Contrôle blanc en PDF</strong><p style="font-size:0.9rem; color:#78350f;">Télécharge et imprime l'évaluation pour t'entraîner.</p></div>
-                    <a href="${c.lienpdf}" target="_blank" class="btn-primary" style="background:#d97706;">📄 Télécharger le PDF</a>
-                </div>
-            ` : "";
-
-            zone.innerHTML = `
-                <div class="box">
-                    <span class="tag tag-${c.categorie}">${c.badge}</span>
-                    <h1 style="font-size:2rem; margin:0.5rem 0;">${c.titre}</h1>
-                    <p style="color:#64748b;">${c.description}</p>
-                </div>
-                <div class="box">
-                    <h2>📘 1. L'essentiel du cours</h2>
-                    <div class="texte">${c.lecon}</div>
-                </div>
-                <div class="box">
-                    <h2>✏️ 2. Exercices d'entraînement</h2>
-                    <div class="texte">${c.exercices}</div>
-                    <button class="btn-primary" style="background:#10b981; margin-top:1.2rem;" onclick="document.getElementById('cor').style.display = (document.getElementById('cor').style.display === 'block') ? 'none' : 'block'">Afficher / Masquer la correction</button>
-                    <div id="cor" class="corrige">${c.corriges}</div>
-                </div>
-                ${blocPdf}
-            `;
+                zone.innerHTML = `
+                    <div class="box"><span class="tag tag-${c.categorie}">${c.badge}</span><h1 style="font-size:2rem; margin:0.5rem 0;">${c.titre}</h1><p style="color:#64748b;">${c.description}</p></div>
+                    <div class="box"><h2>📘 1. L'essentiel du cours</h2><div class="texte">${c.lecon}</div></div>
+                    <div class="box"><h2>✏️ 2. Exercices d'entraînement</h2><div class="texte">${c.exercices}</div><button class="btn-primary" style="background:#10b981; margin-top:1.2rem;" onclick="document.getElementById('cor').style.display = (document.getElementById('cor').style.display === 'block') ? 'none' : 'block'">Afficher / Masquer la correction</button><div id="cor" class="corrige">${c.corriges}</div></div>
+                    ${blocPdf}`;
+            });
         }
-        afficherLeCours();
     </script>
 </body>
 </html>
