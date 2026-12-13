@@ -1,25 +1,4 @@
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://gstatic.com";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
-  authDomain: "https://firebaseapp.com",
-  projectId: "scolarix-f3eaa",
-  storageBucket: "scolarix-f3eaa.firebasestorage.app",
-  messagingSenderId: "272463666273",
-  appId: "1:272463666273:web:18c8f988d994e483361e20"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let tousLesCours = [];
-let categorieActive = "tous";
-let estAdmin = false;
-
-// 1. Boutons d'interface (FAQ, Modales, Filtres, Menus)
+// 1. BOUTONS D'INTERFACE (Fonctionnent immédiatement, indépendamment de Firebase)
 document.querySelectorAll('.faq-item').forEach(item => {
     item.addEventListener('click', () => {
         const ans = item.querySelector('.faq-answer');
@@ -38,6 +17,10 @@ document.querySelectorAll('.btn-close-modal').forEach(btn => {
         document.getElementById('modalCours').style.display = 'none';
     });
 });
+
+let tousLesCours = [];
+let categorieActive = "tous";
+let estAdmin = false;
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -58,8 +41,21 @@ document.querySelectorAll('[data-cat]').forEach(el => {
 
 document.getElementById('searchInput').addEventListener('keyup', afficherCours);
 
-// 2. Connexion et déconnexion Admin
-onAuthStateChanged(auth, (user) => {
+// 2. CONNEXION FIREBASE
+const firebaseConfig = {
+    apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
+    authDomain: "https://firebaseapp.com",
+    projectId: "scolarix-f3eaa",
+    storageBucket: "scolarix-f3eaa.firebasestorage.app",
+    messagingSenderId: "272463666273",
+    appId: "1:272463666273:web:18c8f988d994e483361e20"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.onAuthStateChanged((user) => {
     estAdmin = !!user;
     document.getElementById('btnAdminNav').style.display = estAdmin ? 'inline-block' : 'none';
     document.getElementById('lienConnexionAdmin').style.display = estAdmin ? 'none' : 'inline';
@@ -67,25 +63,25 @@ onAuthStateChanged(auth, (user) => {
     afficherCours();
 });
 
-document.getElementById('btnDoLogin').addEventListener('click', async () => {
+document.getElementById('btnDoLogin').addEventListener('click', () => {
     const email = document.getElementById('adminEmail').value;
     const pass = document.getElementById('adminPass').value;
-    try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        document.getElementById('modalLogin').style.display = 'none';
-        alert("✅ Connecté en mode Admin !");
-    } catch (err) {
-        alert("❌ Erreur Firebase : " + err.message);
-    }
+    auth.signInWithEmailAndPassword(email, pass)
+        .then(() => {
+            document.getElementById('modalLogin').style.display = 'none';
+            alert("✅ Connecté en mode Admin !");
+        })
+        .catch((err) => {
+            alert("❌ Erreur Firebase : " + err.message);
+        });
 });
 
-document.getElementById('lienDeconnexionAdmin').addEventListener('click', async (e) => {
+document.getElementById('lienDeconnexionAdmin').addEventListener('click', (e) => {
     e.preventDefault();
-    await signOut(auth);
-    alert("Mode Admin désactivé.");
+    auth.signOut().then(() => alert("Mode Admin désactivé."));
 });
 
-// 3. Ajout, modification et suppression de cours
+// 3. AJOUT, MODIFICATION ET SUPPRESSION DE COURS
 document.getElementById('btnAdminNav').addEventListener('click', () => {
     document.getElementById('modalCoursTitre').innerText = "Publier un nouveau cours";
     document.getElementById('editCoursId').value = "";
@@ -93,7 +89,7 @@ document.getElementById('btnAdminNav').addEventListener('click', () => {
     document.getElementById('modalCours').style.display = 'flex';
 });
 
-document.getElementById('btnSaveCours').addEventListener('click', async () => {
+document.getElementById('btnSaveCours').addEventListener('click', () => {
     const id = document.getElementById('editCoursId').value;
     const data = {
         categorie: document.getElementById('cCategorie').value,
@@ -112,29 +108,25 @@ document.getElementById('btnSaveCours').addEventListener('click', async () => {
         return;
     }
 
-    try {
-        if (id) {
-            await updateDoc(doc(db, "cours", id), data);
-        } else {
-            await addDoc(collection(db, "cours"), data);
-        }
+    const action = id ? db.collection("cours").doc(id).update(data) : db.collection("cours").add(data);
+    action.then(() => {
         document.getElementById('modalCours').style.display = 'none';
-        await chargerCours();
-    } catch (err) {
+        chargerCours();
+    }).catch((err) => {
         alert("❌ Erreur Firestore : " + err.message);
-    }
+    });
 });
 
-async function chargerCours() {
+function chargerCours() {
     const container = document.getElementById('coursesContainer');
-    try {
-        const q = query(collection(db, "cours"), orderBy("date", "desc"));
-        const snapshot = await getDocs(q);
-        tousLesCours = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        afficherCours();
-    } catch (err) {
-        container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:2rem;">Connectez-vous en Admin en bas de page pour publier votre premier cours.</p>`;
-    }
+    db.collection("cours").orderBy("date", "desc").get()
+        .then((snapshot) => {
+            tousLesCours = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            afficherCours();
+        })
+        .catch((err) => {
+            container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:2rem;">Connectez-vous en Admin en bas de page pour publier votre premier cours.</p>`;
+        });
 }
 
 function afficherCours() {
@@ -199,10 +191,9 @@ function afficherCours() {
             btnDel.className = 'btn-sm';
             btnDel.style.cssText = 'background:#ef4444; color:white;';
             btnDel.innerText = '🗑️';
-            btnDel.onclick = async () => {
+            btnDel.onclick = () => {
                 if (confirm("Supprimer ce cours ?")) {
-                    await deleteDoc(doc(db, "cours", cours.id));
-                    await chargerCours();
+                    db.collection("cours").doc(cours.id).delete().then(() => chargerCours());
                 }
             };
 
