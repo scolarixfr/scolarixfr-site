@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scolarix — Portail Éducatif, Cours, Exercices & Aide aux Devoirs</title>
+    <title>Scolarix — Portail Éducatif, Cours & Aide aux Devoirs</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,7 +17,6 @@
         <a href="index.html" class="logo">🎓 Scolarix</a>
         <ul class="nav-menu">
             <li class="nav-item"><a href="index.html" class="nav-link">Accueil</a></li>
-            
             <li class="nav-item">
                 <span class="nav-link" data-cat="ecole">École ▾</span>
                 <div class="dropdown">
@@ -28,7 +27,6 @@
                     <a href="#catalogue" data-cat="ecole" data-kw="CM2">Classe de CM2</a>
                 </div>
             </li>
-
             <li class="nav-item">
                 <span class="nav-link" data-cat="college">Collège ▾</span>
                 <div class="dropdown">
@@ -38,15 +36,13 @@
                     <a href="#catalogue" data-cat="college" data-kw="3e">Classe de 3e (Brevet)</a>
                 </div>
             </li>
-
             <li class="nav-item">
                 <span class="nav-link" data-cat="lycee-gt">Lycée ▾</span>
                 <div class="dropdown">
-                    <a href="#catalogue" data-cat="lycee-gt">Lycée Général & Techno (2nde - Term)</a>
+                    <a href="#catalogue" data-cat="lycee-gt">Lycée Général & Techno</a>
                     <a href="#catalogue" data-cat="lycee-pro">Lycée Professionnel (CAP & Bac Pro)</a>
                 </div>
             </li>
-
             <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
         </ul>
         <div style="display:flex; gap:0.6rem; align-items:center;">
@@ -58,9 +54,9 @@
     <section class="hero">
         <span class="hero-badge">Plateforme 100 % Gratuite de Ressources Scolaires</span>
         <h1>Comprends tes leçons et réussis tous tes contrôles</h1>
-        <p>Fiches de révision synthétiques, exercices corrigés pas à pas et contrôles blancs en PDF pour l'école, le collège et toutes les filières du lycée.</p>
+        <p>Fiches de révision synthétiques, exercices corrigés et contrôles blancs en PDF pour l'école, le collège et toutes les filières du lycée.</p>
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Rechercher une leçon, une classe (ex: CM2, 3e, Bac Pro, équations...)">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher une leçon, une classe (ex: CM2, 3e, Bac Pro...)">
         </div>
     </section>
 
@@ -90,80 +86,21 @@
         </div>
     </main>
 
-    <section class="container" style="background:white; border-radius:20px; border:1px solid var(--border);">
-        <div class="section-title">
-            <h2>Une méthode pensée pour débloquer chaque élève</h2>
-            <p>L'alliance entre des ressources claires en libre accès et un accompagnement humain</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-box">
-                <h3>📘 Des cours qui vont à l'essentiel</h3>
-                <p style="color:var(--text-muted); margin-top:0.5rem;">Fini les chapitres interminables : chaque fiche résume les définitions, les formules et les astuces clés à retenir.</p>
-            </div>
-            <div class="feature-box">
-                <h3>⏱️ Des contrôles blancs en PDF</h3>
-                <p style="color:var(--text-muted); margin-top:0.5rem;">Imprime nos évaluations types avec leur barème officiel pour t'entraîner dans les conditions réelles de la classe.</p>
-            </div>
-            <div class="feature-box">
-                <h3>💻 Un soutien en direct à la carte</h3>
-                <p style="color:var(--text-muted); margin-top:0.5rem;">Besoin d'explications personnalisées avant un examen ? Réserve un créneau en visio sans engagement.</p>
-            </div>
-        </div>
-    </section>
-
     <section id="faq" class="container" style="max-width:850px;">
-        <div class="section-title">
-            <h2>Questions fréquentes (FAQ)</h2>
-        </div>
+        <div class="section-title"><h2>Questions fréquentes (FAQ)</h2></div>
         <div class="faq-item">
-            <strong>Les cours et contrôles PDF sur Scolarix sont-ils vraiment gratuits ?</strong>
-            <div class="faq-answer">Oui, l'ensemble des fiches de cours, exercices corrigés et contrôles PDF mis en ligne sur Scolarix est accessible gratuitement pour tous les élèves.</div>
+            <strong>Les cours et contrôles PDF sur Scolarix sont-ils gratuits ?</strong>
+            <div class="faq-answer">Oui, l'ensemble des fiches de cours, exercices corrigés et contrôles PDF mis en ligne sur Scolarix est accessible gratuitement.</div>
         </div>
         <div class="faq-item">
             <strong>Proposez-vous des cours pour le lycée professionnel et technologique ?</strong>
-            <div class="faq-answer">Absolument ! Scolarix accompagne les élèves du CP jusqu'à la Terminale dans les trois voies : Générale, Technologique (STMG, STI2D...) et Professionnelle (CAP, Bac Pro).</div>
-        </div>
-        <div class="faq-item">
-            <strong>Comment fonctionne l'aide aux devoirs en visio ?</strong>
-            <div class="faq-answer">Il suffit de réserver un créneau depuis la page « Aide en visio » et de nous envoyer la photo de ton exercice ou de ton cours par e-mail avant la séance.</div>
+            <div class="faq-answer">Oui ! Scolarix accompagne les élèves du CP jusqu'à la Terminale dans les trois voies : Générale, Technologique et Professionnelle.</div>
         </div>
     </section>
 
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>🎓 Scolarix</h4>
-                <p style="font-size:0.9rem; color:#94a3b8;">La plateforme d'aide aux devoirs et de révisions du CP à la Terminale (Voies Générale, Technologique et Professionnelle).</p>
-            </div>
-            <div class="footer-col">
-                <h4>Niveaux scolaires</h4>
-                <ul>
-                    <li><a href="#catalogue" data-cat="ecole">École Primaire (CP - CM2)</a></li>
-                    <li><a href="#catalogue" data-cat="college">Collège (6e - 3e)</a></li>
-                    <li><a href="#catalogue" data-cat="lycee-gt">Lycée Général & Techno</a></li>
-                    <li><a href="#catalogue" data-cat="lycee-pro">Lycée Professionnel</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Services</h4>
-                <ul>
-                    <li><a href="visio.html">Aide aux devoirs en visio</a></li>
-                    <li><a href="visio.html">Préparation Brevet & Bac</a></li>
-                    <li><a href="mailto:contact.scolarix@gmail.com">Nous contacter</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Suivez-nous</h4>
-                <ul>
-                    <li><a href="#">YouTube</a></li>
-                    <li><a href="#">TikTok</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Facebook</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2026 Scolarix — Tous droits réservés.</span>
+        <div class="footer-bottom" style="border:none; padding-top:0;">
+            <span>© 2026 Scolarix — Tous droits réservés | contact.scolarix@gmail.com</span>
             <span>
                 <a href="#" id="lienConnexionAdmin" style="color:#94a3b8; text-decoration:none;">🔒 Admin</a>
                 <a href="#" id="lienDeconnexionAdmin" style="color:#10b981; text-decoration:none; display:none;">🔓 Déconnexion Admin</a>
@@ -171,7 +108,6 @@
         </div>
     </footer>
 
-    <!-- MODALE CONNEXION ADMIN -->
     <div id="modalLogin" class="modal">
         <div class="modal-content" style="max-width:420px;">
             <h2 style="margin-bottom:1rem;">Connexion Administrateur</h2>
@@ -190,3 +126,33 @@
         </div>
     </div>
 
+    <div id="modalCours" class="modal">
+        <div class="modal-content">
+            <h2 id="modalCoursTitre" style="margin-bottom:1rem;">Publier un nouveau cours</h2>
+            <input type="hidden" id="editCoursId">
+            <div class="form-group">
+                <label>Cycle scolaire</label>
+                <select id="cCategorie">
+                    <option value="ecole">École (CP - CM2)</option>
+                    <option value="college">Collège (6e - 3e)</option>
+                    <option value="lycee-gt">Lycée Général & Technologique</option>
+                    <option value="lycee-pro">Lycée Professionnel</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Badge (ex: Collège • 3e • Maths)</label><input type="text" id="cBadge"></div>
+            <div class="form-group"><label>Titre du chapitre</label><input type="text" id="cTitre"></div>
+            <div class="form-group"><label>Courte description</label><input type="text" id="cDesc"></div>
+            <div class="form-group"><label>📘 L'essentiel du cours</label><textarea id="cLecon"></textarea></div>
+            <div class="form-group"><label>✏️ Exercices d'entraînement</label><textarea id="cExercices"></textarea></div>
+            <div class="form-group"><label>✅ Corrigés détaillés</label><textarea id="cCorriges"></textarea></div>
+            <div class="form-group"><label>📄 Lien du contrôle PDF (optionnel)</label><input type="text" id="cPdf"></div>
+            <div style="display:flex; gap:0.5rem;">
+                <button id="btnSaveCours" class="btn-primary" style="flex:1;">Enregistrer et publier</button>
+                <button class="btn-sm btn-close-modal" style="background:#e2e8f0;">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
