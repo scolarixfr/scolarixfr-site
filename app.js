@@ -1,4 +1,3 @@
-// 1. BOUTONS D'INTERFACE (Fonctionnent immédiatement, indépendamment de Firebase)
 document.querySelectorAll('.faq-item').forEach(item => {
     item.addEventListener('click', () => {
         const ans = item.querySelector('.faq-answer');
@@ -41,12 +40,11 @@ document.querySelectorAll('[data-cat]').forEach(el => {
 
 document.getElementById('searchInput').addEventListener('keyup', afficherCours);
 
-// 2. CONNEXION FIREBASE
 const firebaseConfig = {
     apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
-    authDomain: "https://firebaseapp.com",
+    authDomain: "scolarix-f3eaa" + ".firebaseapp.com",
     projectId: "scolarix-f3eaa",
-    storageBucket: "scolarix-f3eaa.firebasestorage.app",
+    storageBucket: "scolarix-f3eaa" + ".firebasestorage.app",
     messagingSenderId: "272463666273",
     appId: "1:272463666273:web:18c8f988d994e483361e20"
 };
@@ -81,7 +79,6 @@ document.getElementById('lienDeconnexionAdmin').addEventListener('click', (e) =>
     auth.signOut().then(() => alert("Mode Admin désactivé."));
 });
 
-// 3. AJOUT, MODIFICATION ET SUPPRESSION DE COURS
 document.getElementById('btnAdminNav').addEventListener('click', () => {
     document.getElementById('modalCoursTitre').innerText = "Publier un nouveau cours";
     document.getElementById('editCoursId').value = "";
@@ -124,7 +121,7 @@ function chargerCours() {
             tousLesCours = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
             afficherCours();
         })
-        .catch((err) => {
+        .catch(() => {
             container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:2rem;">Connectez-vous en Admin en bas de page pour publier votre premier cours.</p>`;
         });
 }
