@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scolarix — Cours et Contrôles Lycée (Général, Techno & Pro)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <span>🎓 Espace Lycée : Voies Générale, Technologique & Professionnelle</span>
+        <a href="visio.html">📅 Réserver une aide aux devoirs en visio</a>
+    </div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">🎓 Scolarix</a>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="ecole.html">École (CP-CM2)</a>
+            <a href="college.html">Collège (6e-3e)</a>
+            <a href="lycee.html" class="active">Lycée</a>
+        </div>
+        <a href="visio.html" class="btn-primary">Aide en visio</a>
+    </header>
+
+    <section class="hero" style="padding: 3.5rem 6%;">
+        <span class="hero-badge">2nde, 1ère, Terminale • Général, Techno & Bac Pro</span>
+        <h1>Espace Lycée</h1>
+        <p>Méthodologie, fiches de synthèse et sujets types corrigés pour toutes les filières du lycée jusqu'au Baccalauréat.</p>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Filtrer par voie, classe ou matière (ex: Bac Pro, STMG, 2nde...)">
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="filters">
+            <button class="filter-btn active" data-cat="tous">Toutes les voies</button>
+            <button class="filter-btn" data-cat="lycee-gt">Voie Générale & Technologique</button>
+            <button class="filter-btn" data-cat="lycee-pro">Voie Professionnelle (CAP / Bac Pro)</button>
+        </div>
+
+        <div class="courses-grid" id="coursesContainer">
+            <p style="grid-column:1/-1; text-align:center; color:var(--muted);">Chargement des cours Lycée...</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom" style="border:none; padding-top:0;">
+            <span>© 2026 Scolarix — Tous droits réservés</span>
+            <a href="admin.html" style="color:#facc15; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
+        </div>
+    </footer>
+
+    <script>
+        const h = "https://" + "www.gstatic." + "com/firebasejs/10.12.0/";
+        document.write('<script src="' + h + 'firebase-app-compat.js"><\/script>');
+        document.write('<script src="' + h + 'firebase-firestore-compat.js"><\/script>');
+    </script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
+            authDomain: "scolarix-f3eaa" + ".firebaseapp.com",
+            projectId: "scolarix-f3eaa",
+            storageBucket: "scolarix-f3eaa" + ".firebasestorage.app",
+            messagingSenderId: "272463666273",
+            appId: "1:272463666273:web:18c8f988d994e483361e20"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        let coursLycee = [];
+        let catActive = "tous";
+
+        db.collection("cours").where("categorie", "in", ["lycee-gt", "lycee-pro"]).get().then(snap => {
+            coursLycee = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            afficher();
+        });
+
+        function afficher() {
+            const box = document.getElementById("coursesContainer");
+            const kw = document.getElementById("searchInput").value.toLowerCase();
+            box.innerHTML = "";
+            const filtres = coursLycee.filter(c => {
+                const matchCat = (catActive === "tous") || (c.categorie === catActive);
+                const matchKw = (c.titre + c.badge + c.description).toLowerCase().includes(kw);
+                return matchCat && matchKw;
+            });
+            if (filtres.length === 0) {
+                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem;">Aucun cours publié dans cette filière pour le moment.</p>`;
+                return;
+            }
+            filtres.forEach(c => {
+                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#fef08a; color:#1e293b;">📄 PDF</a>` : "";
+                box.innerHTML += `<div class="course-card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:#57534e; margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-sm" style="background:#1b4332; color:white; flex:1; text-align:center;">Lire le cours</a>${pdf}</div></div>`;
+            });
+        }
+
+        document.getElementById("searchInput").addEventListener("keyup", afficher);
+        document.querySelectorAll(".filter-btn").forEach(b => {
+            b.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+                b.classList.add("active");
+                catActive = b.dataset.cat;
+                afficher();
+            });
+        });
+    </script>
+</body>
+</html>
