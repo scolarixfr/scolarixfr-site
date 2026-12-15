@@ -153,10 +153,12 @@
         </div>
     </div>
 
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
+    <script>
+        const host = "https://" + "www.gstatic." + "com/firebasejs/10.12.0/";
+        ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"].forEach(f => {
+            document.write('<script src="' + host + f + '"><\/script>');
+        });
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
-
