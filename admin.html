@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scolarix — Tableau de bord Administrateur</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        .admin-wrapper { max-width: 1150px; margin: 2.5rem auto; padding: 0 5%; }
+        .login-card { max-width: 420px; margin: 5rem auto; background: white; padding: 2.5rem; border-radius: 16px; border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+        .kpi-box { background: white; padding: 1.5rem; border-radius: 14px; border: 2px solid var(--ink); box-shadow: 4px 4px 0px #cbd5e1; }
+        .kpi-box h3 { font-size: 2rem; color: var(--chalkboard); font-weight: 900; }
+        .kpi-box p { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+        .table-box { background: white; border: 2px solid var(--ink); border-radius: 16px; overflow-x: auto; box-shadow: 5px 5px 0px #cbd5e1; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
+        th { background: #f1f5f9; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">🎓 Scolarix <span style="font-size:0.9rem; background:#fef08a; padding:0.2rem 0.6rem; border-radius:6px; border:1px solid #1e293b;">ADMIN</span></a>
+        <div style="display:flex; gap:0.8rem;">
+            <a href="index.html" class="btn-sm" style="background:white;">← Voir le site public</a>
+            <button id="btnLogout" class="btn-sm" style="background:#ef4444; color:white; display:none;">Déconnexion</button>
+        </div>
+    </header>
+
+    <div id="loginView" class="login-card">
+        <h2 style="margin-bottom:0.5rem; color:var(--chalkboard);">Accès Réservé</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Connecte-toi pour gérer les cours et contrôles de Scolarix.</p>
+        <div class="form-group">
+            <label>Adresse e-mail</label>
+            <input type="email" id="adminEmail" value="contact.scolarix@gmail.com">
+        </div>
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" id="adminPass" placeholder="••••••••">
+        </div>
+        <button id="btnLogin" class="btn-primary" style="width:100%;">Se connecter au tableau de bord</button>
+    </div>
+
+    <div id="dashView" class="admin-wrapper" style="display:none;">
+        <div class="dash-header">
+            <div>
+                <h1 style="font-size:2rem; color:var(--chalkboard);">Tableau de bord des cours</h1>
+                <p style="color:var(--muted);">Ajoute, modifie ou supprime les fiches de révision de chaque niveau.</p>
+            </div>
+            <button id="btnNewCours" class="btn-primary" style="background:#1b4332;">+ Nouveau cours</button>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-box"><h3 id="statTotal">0</h3><p>Total des cours publiés</p></div>
+            <div class="kpi-box"><h3 id="statEcole">0</h3><p>Fiches École (CP-CM2)</p></div>
+            <div class="kpi-box"><h3 id="statCollege">0</h3><p>Fiches Collège (6e-3e)</p></div>
+            <div class="kpi-box"><h3 id="statLycee">0</h3><p>Fiches Lycée (GT & Pro)</p></div>
+        </div>
+
+        <div style="margin-bottom:1.2rem;">
+            <input type="text" id="adminSearch" class="search-input" style="width:100%; border:2px solid var(--ink);" placeholder="🔍 Rechercher dans mes cours publiés...">
+        </div>
+
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Titre du chapitre</th>
+                        <th>Contrôle PDF</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalCours" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom:1rem; color:var(--chalkboard);">Publier un nouveau cours</h2>
+            <input type="hidden" id="editId">
+            <div class="form-group">
+                <label>Page de destination (Cycle)</label>
+                <select id="cCategorie">
+                    <option value="ecole">École (CP - CM2)</option>
+                    <option value="college">Collège (6e - 3e)</option>
+                    <option value="lycee-gt">Lycée Général & Technologique</option>
+                    <option value="lycee-pro">Lycée Professionnel</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Badge affiché (ex: Collège • 3e • Mathématiques)</label><input type="text" id="cBadge"></div>
+            <div class="form-group"><label>Titre du chapitre</label><input type="text" id="cTitre"></div>
+            <div class="form-group"><label>Courte description</label><input type="text" id="cDesc"></div>
+            <div class="form-group"><label>📘 L'essentiel du cours</label><textarea id="cLecon"></textarea></div>
+            <div class="form-group"><label>✏️ Exercices d'entraînement</label><textarea id="cExercices"></textarea></div>
+            <div class="form-group"><label>✅ Corrigés détaillés</label><textarea id="cCorriges"></textarea></div>
+            <div class="form-group"><label>📄 Lien du contrôle PDF (Google Drive ou lien direct)</label><input type="text" id="cPdf" placeholder="https://..."></div>
+            <div style="display:flex; gap:0.6rem; margin-top:1.5rem;">
+                <button id="btnSave" class="btn-primary" style="flex:1; background:#1b4332;">Enregistrer et publier</button>
+                <button id="btnCloseModal" class="btn-sm" style="background:#e2e8f0;">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const h = "https://" + "www.gstatic." + "com/firebasejs/10.12.0/";
+        document.write('<script src="' + h + 'firebase-app-compat.js"><\/script>');
+        document.write('<script src="' + h + 'firebase-auth-compat.js"><\/script>');
+        document.write('<script src="' + h + 'firebase-firestore-compat.js"><\/script>');
+    </script>
+    <script src="admin.js"></script>
+</body>
+</html>
