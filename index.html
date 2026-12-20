@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scolarix — Portail Éducatif, Cours & Aide aux Devoirs</title>
+    <title>Scolarix — Cours, Exercices & Aide aux Devoirs (CP à Terminale)</title>
     <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
@@ -15,48 +15,23 @@
 
     <header class="navbar">
         <a href="index.html" class="logo">🎓 Scolarix</a>
-        <ul class="nav-menu">
-            <li class="nav-item"><a href="index.html" class="nav-link">Accueil</a></li>
-            <li class="nav-item">
-                <span class="nav-link" data-cat="ecole">École ▾</span>
-                <div class="dropdown">
-                    <a href="#catalogue" data-cat="ecole" data-kw="CP">Classe de CP</a>
-                    <a href="#catalogue" data-cat="ecole" data-kw="CE1">Classe de CE1</a>
-                    <a href="#catalogue" data-cat="ecole" data-kw="CE2">Classe de CE2</a>
-                    <a href="#catalogue" data-cat="ecole" data-kw="CM1">Classe de CM1</a>
-                    <a href="#catalogue" data-cat="ecole" data-kw="CM2">Classe de CM2</a>
-                </div>
-            </li>
-            <li class="nav-item">
-                <span class="nav-link" data-cat="college">Collège ▾</span>
-                <div class="dropdown">
-                    <a href="#catalogue" data-cat="college" data-kw="6e">Classe de 6e</a>
-                    <a href="#catalogue" data-cat="college" data-kw="5e">Classe de 5e</a>
-                    <a href="#catalogue" data-cat="college" data-kw="4e">Classe de 4e</a>
-                    <a href="#catalogue" data-cat="college" data-kw="3e">Classe de 3e (Brevet)</a>
-                </div>
-            </li>
-            <li class="nav-item">
-                <span class="nav-link" data-cat="lycee-gt">Lycée ▾</span>
-                <div class="dropdown">
-                    <a href="#catalogue" data-cat="lycee-gt">Lycée Général & Techno</a>
-                    <a href="#catalogue" data-cat="lycee-pro">Lycée Professionnel (CAP & Bac Pro)</a>
-                </div>
-            </li>
-            <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
-        </ul>
-        <div style="display:flex; gap:0.6rem; align-items:center;">
-            <button id="btnAdminNav" class="btn-primary" style="background:#10b981; display:none;">+ Ajouter un cours</button>
-            <a href="visio.html" class="btn-primary">Aide en visio</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Accueil</a>
+            <a href="ecole.html">École (CP-CM2)</a>
+            <a href="college.html">Collège (6e-3e)</a>
+            <a href="lycee.html">Lycée</a>
+            <a href="#faq">FAQ</a>
         </div>
+        <a href="visio.html" class="btn-primary">Aide en visio</a>
     </header>
 
     <section class="hero">
-        <span class="hero-badge">Plateforme 100 % Gratuite de Ressources Scolaires</span>
+        <span class="hero-badge">Plateforme 100 % Gratuite de Révisions Scolaires</span>
         <h1>Comprends tes leçons et réussis tous tes contrôles</h1>
-        <p>Fiches de révision synthétiques, exercices corrigés et contrôles blancs en PDF pour l'école, le collège et toutes les filières du lycée.</p>
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Rechercher une leçon, une classe (ex: CM2, 3e, Bac Pro...)">
+        <p>Choisis ton espace scolaire pour accéder aux fiches de cours synthétiques, aux exercices corrigés et aux contrôles blancs en PDF.</p>
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+            <a href="#niveaux" class="btn-primary" style="font-size:1.05rem; padding:0.85rem 1.8rem;">Choisir mon niveau ↓</a>
+            <a href="visio.html" class="btn-sm" style="background:white; color:#1e293b; font-size:1.05rem; padding:0.85rem 1.8rem;">Besoin d'aide en visio ?</a>
         </div>
     </section>
 
@@ -67,98 +42,86 @@
         <div class="stat-item"><h3>En direct</h3><p>Aide aux devoirs en visio</p></div>
     </div>
 
-    <main id="catalogue" class="container">
-        <div class="section-title">
-            <h2>Nos derniers cours et contrôles</h2>
-            <p>Sélectionne ton niveau ou utilise la barre de recherche ci-dessus</p>
+    <main id="niveaux" class="container">
+        <div class="section-header">
+            <h2>Choisis ton espace scolaire</h2>
+            <p>Chaque cycle dispose de ses propres fiches, exercices et évaluations</p>
         </div>
 
-        <div class="filters">
-            <button class="filter-btn active" data-filter="tous">Tous les niveaux</button>
-            <button class="filter-btn" data-filter="ecole">École (CP - CM2)</button>
-            <button class="filter-btn" data-filter="college">Collège (6e - 3e)</button>
-            <button class="filter-btn" data-filter="lycee-gt">Lycée Général & Techno</button>
-            <button class="filter-btn" data-filter="lycee-pro">Lycée Professionnel</button>
-        </div>
+        <div class="grid-3">
+            <div class="level-card">
+                <div>
+                    <span class="tag tag-ecole">Primaire • CP au CM2</span>
+                    <h3 style="font-size:1.4rem; margin-bottom:0.6rem;">🎒 Espace École</h3>
+                    <p style="color:var(--muted); margin-bottom:1.5rem;">Apprendre la lecture, l'orthographe, les tables et les bases du calcul avec des fiches claires et ludiques.</p>
+                </div>
+                <a href="ecole.html" class="btn-primary" style="background:#10b981; width:100%;">Entrer dans l'espace École →</a>
+            </div>
 
-        <div class="courses-grid" id="coursesContainer">
-            <p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">Chargement des cours Scolarix...</p>
+            <div class="level-card">
+                <div>
+                    <span class="tag tag-college">Secondaire • 6e à la 3e</span>
+                    <h3 style="font-size:1.4rem; margin-bottom:0.6rem;">📘 Espace Collège</h3>
+                    <p style="color:var(--muted); margin-bottom:1.5rem;">Comprendre les chapitres clés, s'entraîner sur des contrôles blancs et préparer sereinement le Brevet.</p>
+                </div>
+                <a href="college.html" class="btn-primary" style="background:#2563eb; width:100%;">Entrer dans l'espace Collège →</a>
+            </div>
+
+            <div class="level-card">
+                <div>
+                    <span class="tag tag-lycee-gt">2nde à Terminale • Général, Techno & Pro</span>
+                    <h3 style="font-size:1.4rem; margin-bottom:0.6rem;">🎓 Espace Lycée</h3>
+                    <p style="color:var(--muted); margin-bottom:1.5rem;">Méthodologie, synthèses et sujets corrigés pour les voies Générale, Technologique et Professionnelle (Bac Pro).</p>
+                </div>
+                <a href="lycee.html" class="btn-primary" style="background:#ea580c; width:100%;">Entrer dans l'espace Lycée →</a>
+            </div>
         </div>
     </main>
 
-    <section id="faq" class="container" style="max-width:850px;">
-        <div class="section-title"><h2>Questions fréquentes (FAQ)</h2></div>
-        <div class="faq-item">
-            <strong>Les cours et contrôles PDF sur Scolarix sont-ils gratuits ?</strong>
-            <div class="faq-answer">Oui, l'ensemble des fiches de cours, exercices corrigés et contrôles PDF mis en ligne sur Scolarix est accessible gratuitement.</div>
+    <section id="faq" class="container" style="max-width:850px; padding-top:1rem;">
+        <div class="section-header">
+            <h2>Questions fréquentes (FAQ)</h2>
         </div>
-        <div class="faq-item">
-            <strong>Proposez-vous des cours pour le lycée professionnel et technologique ?</strong>
-            <div class="faq-answer">Oui ! Scolarix accompagne les élèves du CP jusqu'à la Terminale dans les trois voies : Générale, Technologique et Professionnelle.</div>
+        <div class="faq-item" onclick="this.querySelector('.faq-answer').style.display = (this.querySelector('.faq-answer').style.display === 'block') ? 'none' : 'block'">
+            <strong>Les fiches de cours et contrôles PDF sont-ils gratuits ?</strong>
+            <div class="faq-answer">Oui, l'ensemble des cours, exercices corrigés et contrôles PDF publiés sur Scolarix est accessible gratuitement.</div>
+        </div>
+        <div class="faq-item" onclick="this.querySelector('.faq-answer').style.display = (this.querySelector('.faq-answer').style.display === 'block') ? 'none' : 'block'">
+            <strong>Comment réserver une séance d'aide aux devoirs en visio ?</strong>
+            <div class="faq-answer">Rendez-vous sur la page « Aide en visio » en haut du site pour choisir votre créneau directement sur notre calendrier Calendly.</div>
         </div>
     </section>
 
     <footer>
-        <div class="footer-bottom" style="border:none; padding-top:0;">
-            <span>© 2026 Scolarix — Tous droits réservés | contact.scolarix@gmail.com</span>
-            <span>
-                <a href="#" id="lienConnexionAdmin" style="color:#94a3b8; text-decoration:none;">🔒 Admin</a>
-                <a href="#" id="lienDeconnexionAdmin" style="color:#10b981; text-decoration:none; display:none;">🔓 Déconnexion Admin</a>
-            </span>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>🎓 Scolarix</h4>
+                <p style="font-size:0.9rem;">La plateforme d'aide aux devoirs et de révisions du CP à la Terminale (Général, Techno & Pro).</p>
+            </div>
+            <div class="footer-col">
+                <h4>Espaces de cours</h4>
+                <a href="ecole.html">École Primaire (CP - CM2)</a>
+                <a href="college.html">Collège (6e - 3e)</a>
+                <a href="lycee.html">Lycée (Général, Techno & Pro)</a>
+            </div>
+            <div class="footer-col">
+                <h4>Accompagnement</h4>
+                <a href="visio.html">Aide aux devoirs en visio</a>
+                <a href="mailto:contact.scolarix@gmail.com">contact.scolarix@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h4>Réseaux sociaux</h4>
+                <a href="#">YouTube</a>
+                <a href="#">TikTok</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Scolarix — Tous droits réservés.</span>
+            <a href="admin.html" style="color:#facc15; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
         </div>
     </footer>
 
-    <div id="modalLogin" class="modal">
-        <div class="modal-content" style="max-width:420px;">
-            <h2 style="margin-bottom:1rem;">Connexion Administrateur</h2>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="adminEmail" value="contact.scolarix@gmail.com">
-            </div>
-            <div class="form-group">
-                <label>Mot de passe</label>
-                <input type="password" id="adminPass" placeholder="Votre mot de passe">
-            </div>
-            <div style="display:flex; gap:0.5rem;">
-                <button id="btnDoLogin" class="btn-primary" style="flex:1;">Se connecter</button>
-                <button class="btn-sm btn-close-modal" style="background:#e2e8f0;">Annuler</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="modalCours" class="modal">
-        <div class="modal-content">
-            <h2 id="modalCoursTitre" style="margin-bottom:1rem;">Publier un nouveau cours</h2>
-            <input type="hidden" id="editCoursId">
-            <div class="form-group">
-                <label>Cycle scolaire</label>
-                <select id="cCategorie">
-                    <option value="ecole">École (CP - CM2)</option>
-                    <option value="college">Collège (6e - 3e)</option>
-                    <option value="lycee-gt">Lycée Général & Technologique</option>
-                    <option value="lycee-pro">Lycée Professionnel</option>
-                </select>
-            </div>
-            <div class="form-group"><label>Badge (ex: Collège • 3e • Maths)</label><input type="text" id="cBadge"></div>
-            <div class="form-group"><label>Titre du chapitre</label><input type="text" id="cTitre"></div>
-            <div class="form-group"><label>Courte description</label><input type="text" id="cDesc"></div>
-            <div class="form-group"><label>📘 L'essentiel du cours</label><textarea id="cLecon"></textarea></div>
-            <div class="form-group"><label>✏️ Exercices d'entraînement</label><textarea id="cExercices"></textarea></div>
-            <div class="form-group"><label>✅ Corrigés détaillés</label><textarea id="cCorriges"></textarea></div>
-            <div class="form-group"><label>📄 Lien du contrôle PDF (optionnel)</label><input type="text" id="cPdf"></div>
-            <div style="display:flex; gap:0.5rem;">
-                <button id="btnSaveCours" class="btn-primary" style="flex:1;">Enregistrer et publier</button>
-                <button class="btn-sm btn-close-modal" style="background:#e2e8f0;">Fermer</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const host = "https://" + "www.gstatic." + "com/firebasejs/10.12.0/";
-        ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"].forEach(f => {
-            document.write('<script src="' + host + f + '"><\/script>');
-        });
-    </script>
-    <script src="app.js"></script>
 </body>
 </html>
