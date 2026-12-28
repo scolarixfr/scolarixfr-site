@@ -4,36 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scolarix — Cours et Exercices École (CP au CM2)</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-    <div class="topbar">
-        <span>🎒 Espace Primaire : Du CP au CM2</span>
-        <a href="visio.html">📅 Réserver une aide aux devoirs en visio</a>
+    <div class="class-bar">
+        <span>Classes Primaire :</span>
+        <a href="#" class="class-pill" data-kw="CP">CP</a>
+        <a href="#" class="class-pill" data-kw="CE1">CE1</a>
+        <a href="#" class="class-pill" data-kw="CE2">CE2</a>
+        <a href="#" class="class-pill" data-kw="CM1">CM1</a>
+        <a href="#" class="class-pill" data-kw="CM2">CM2</a>
     </div>
 
     <header class="navbar">
         <a href="index.html" class="logo">🎓 Scolarix</a>
         <div class="nav-links">
             <a href="index.html">Accueil</a>
-            <a href="ecole.html" class="active">École (CP-CM2)</a>
-            <a href="college.html">Collège (6e-3e)</a>
+            <a href="ecole.html" class="active">Primaire</a>
+            <a href="college.html">Collège</a>
             <a href="lycee.html">Lycée</a>
         </div>
         <a href="visio.html" class="btn-primary">Aide en visio</a>
     </header>
 
-    <section class="hero" style="padding: 3.5rem 6%;">
-        <span class="hero-badge">Cycle Primaire • CP, CE1, CE2, CM1, CM2</span>
-        <h1>Espace École Primaire</h1>
-        <p>Des leçons illustrées, des astuces de mémorisation et des contrôles PDF pour maîtriser toutes les bases.</p>
+    <section class="hero" style="padding: 3.5rem 5% 3rem;">
+        <span class="hero-badge">Cycle Primaire • Du CP au CM2</span>
+        <h1>Cours et exercices pour l'<span>École Primaire</span></h1>
+        <p>Des fiches illustrées, des règles simples et des exercices corrigés pour maîtriser les fondamentaux.</p>
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Filtrer par classe ou notion (ex: CM2, dictée, fractions...)">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher une classe ou une notion (ex: CM2, dictée, fractions...)">
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" style="padding-top: 2rem;">
         <div class="filters">
             <button class="filter-btn active" data-kw="">Toutes les classes</button>
             <button class="filter-btn" data-kw="CP">CP</button>
@@ -41,6 +45,8 @@
             <button class="filter-btn" data-kw="CE2">CE2</button>
             <button class="filter-btn" data-kw="CM1">CM1</button>
             <button class="filter-btn" data-kw="CM2">CM2</button>
+            <button class="filter-btn" data-kw="Français">✍️ Français</button>
+            <button class="filter-btn" data-kw="Maths">📐 Maths</button>
         </div>
 
         <div class="courses-grid" id="coursesContainer">
@@ -51,7 +57,7 @@
     <footer>
         <div class="footer-bottom" style="border:none; padding-top:0;">
             <span>© 2026 Scolarix — Tous droits réservés</span>
-            <a href="admin.html" style="color:#facc15; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
+            <a href="admin.html" style="color:#60a5fa; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
         </div>
     </footer>
 
@@ -85,20 +91,21 @@
             box.innerHTML = "";
             const filtres = coursCycle.filter(c => (c.titre + c.badge + c.description).toLowerCase().includes(kw));
             if (filtres.length === 0) {
-                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem;">Aucun cours publié dans cette rubrique pour le moment.</p>`;
+                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">Aucun cours publié dans cette rubrique pour le moment.</p>`;
                 return;
             }
             filtres.forEach(c => {
-                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#fef08a; color:#1e293b;">📄 PDF</a>` : "";
-                box.innerHTML += `<div class="course-card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:#57534e; margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-sm" style="background:#1b4332; color:white; flex:1; text-align:center;">Lire le cours</a>${pdf}</div></div>`;
+                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#f8fafc; color:#0f172a;">📄 PDF</a>` : "";
+                box.innerHTML += `<div class="card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:var(--muted); margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-primary" style="flex:1; border-radius:10px; padding:0.55rem;">Lire le cours</a>${pdf}</div></div>`;
             });
         }
 
         document.getElementById("searchInput").addEventListener("keyup", afficher);
-        document.querySelectorAll(".filter-btn").forEach(b => {
-            b.addEventListener("click", () => {
+        document.querySelectorAll("[data-kw]").forEach(b => {
+            b.addEventListener("click", (e) => {
+                e.preventDefault();
                 document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
-                b.classList.add("active");
+                if (b.classList.contains("filter-btn")) b.classList.add("active");
                 document.getElementById("searchInput").value = b.dataset.kw;
                 afficher();
             });
