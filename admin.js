@@ -11,7 +11,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-let listeCours = [];
+let listeCours = new Array();
 
 // Navigation entre les 4 onglets
 document.querySelectorAll(".side-btn").forEach(btn => {
