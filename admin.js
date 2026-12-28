@@ -1,4 +1,3 @@
-```javascript
 const firebaseConfig = {
     apiKey: "AIzaSyC93Gl0vpSI_2spWQzG1JehIuNngmLCvIc",
     authDomain: "scolarix-f3eaa" + ".firebaseapp.com",
@@ -13,7 +12,6 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 let listeCours = new Array();
 
-// Navigation entre les 4 onglets
 document.querySelectorAll(".side-btn").forEach(btn => {
     btn.onclick = () => {
         document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
@@ -35,23 +33,17 @@ auth.onAuthStateChanged(user => {
     document.getElementById("loginView").style.display = user ? "none" : "block";
     document.getElementById("dashView").style.display = user ? "flex" : "none";
     document.getElementById("btnLogout").style.display = user ? "inline-block" : "none";
-    if (user) toutCharger();
+    if (user) { chargerCours(); chargerScripts(); chargerVisio(); }
 });
 
 document.getElementById("btnLogin").onclick = () => {
-    auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value, document.getElementById("adminPass").value)
-        .catch(e => alert("Erreur : " + e.message));
+    const email = document.getElementById("adminEmail").value;
+    const pass = document.getElementById("adminPass").value;
+    auth.signInWithEmailAndPassword(email, pass).catch(e => alert("Erreur : " + e.message));
 };
 
 document.getElementById("btnLogout").onclick = () => auth.signOut();
 
-function toutCharger() {
-    chargerCours();
-    chargerScripts();
-    chargerVisio();
-}
-
-// --- 1. GESTION DES COURS ---
 function chargerCours() {
     db.collection("cours").orderBy("date", "desc").get().then(snap => {
         listeCours = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -62,7 +54,6 @@ function chargerCours() {
         afficherCours();
     });
 }
-
 function afficherCours() {
     const tbody = document.getElementById("adminTableBody");
     const kw = document.getElementById("adminSearch").value.toLowerCase();
@@ -110,7 +101,6 @@ document.getElementById("btnSave").onclick = () => {
     req.then(() => { document.getElementById("modalCours").style.display = "none"; chargerCours(); });
 };
 
-// --- 2. STUDIO VIDÉOS & SCRIPTS ---
 function chargerScripts() {
     db.collection("scripts").orderBy("date", "desc").get().then(snap => {
         const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -119,26 +109,21 @@ function chargerScripts() {
         tbody.innerHTML = "";
         docs.forEach(s => {
             const tr = document.createElement("tr");
-            tr.innerHTML = `<td><strong>${s.statut}</strong></td><td>${s.titre}</td><td style="max-width:350px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.contenu}</td><td style="text-align:right;"><button class="btn-sm btn-copy" style="background:#eff6ff; color:#1d4ed8;">📋 Copier</button> <button class="btn-sm btn-del-s" style="background:#fee2e2; color:#dc2626;">🗑️</button></td>`;
-            tr.querySelector(".btn-copy").onclick = () => { navigator.clipboard.writeText(s.contenu); alert("Prompt copié !"); };
-            tr.querySelector(".btn-del-s").onclick = () => { if (confirm("Supprimer ce script ?")) db.collection("scripts").doc(s.id).delete().then(chargerScripts); };
+            tr.innerHTML = `<td><strong>${s.statut}</strong></td><td>${s.titre}</td><td style="max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.contenu}</td><td style="text-align:right;"><button class="btn-sm btn-copy" style="background:#eff6ff; color:#1d4ed8;">📋</button> <button class="btn-sm btn-del-s" style="background:#fee2e2; color:#dc2626;">🗑️</button></td>`;
+            tr.querySelector(".btn-copy").onclick = () => { navigator.clipboard.writeText(s.contenu); alert("Copié !"); };
+            tr.querySelector(".btn-del-s").onclick = () => { if (confirm("Supprimer ?")) db.collection("scripts").doc(s.id).delete().then(chargerScripts); };
             tbody.appendChild(tr);
         });
     });
 }
 
-document.getElementById("btnNewScript").onclick = () => {
-    ["sTitre", "sContenu"].forEach(id => document.getElementById(id).value = "");
-    document.getElementById("modalScript").style.display = "flex";
-};
-
+document.getElementById("btnNewScript").onclick = () => { ["sTitre", "sContenu"].forEach(id => document.getElementById(id).value = ""); document.getElementById("modalScript").style.display = "flex"; };
 document.getElementById("btnSaveScript").onclick = () => {
     const data = { titre: document.getElementById("sTitre").value, statut: document.getElementById("sStatut").value, contenu: document.getElementById("sContenu").value, date: Date.now() };
     if (!data.titre) return alert("Indique un sujet.");
     db.collection("scripts").add(data).then(() => { document.getElementById("modalScript").style.display = "none"; chargerScripts(); });
 };
 
-// --- 3. SUIVI VISIO ---
 function chargerVisio() {
     db.collection("visio").orderBy("dateAjout", "desc").get().then(snap => {
         const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -148,17 +133,13 @@ function chargerVisio() {
         docs.forEach(v => {
             const tr = document.createElement("tr");
             tr.innerHTML = `<td><strong>${v.date}</strong></td><td>${v.eleve}</td><td>${v.sujet}</td><td>${v.statut}</td><td style="text-align:right;"><button class="btn-sm btn-del-v" style="background:#fee2e2; color:#dc2626;">🗑️</button></td>`;
-            tr.querySelector(".btn-del-v").onclick = () => { if (confirm("Supprimer cette séance ?")) db.collection("visio").doc(v.id).delete().then(chargerVisio); };
+            tr.querySelector(".btn-del-v").onclick = () => { if (confirm("Supprimer ?")) db.collection("visio").doc(v.id).delete().then(chargerVisio); };
             tbody.appendChild(tr);
         });
     });
 }
 
-document.getElementById("btnNewVisio").onclick = () => {
-    ["vDate", "vEleve", "vSujet"].forEach(id => document.getElementById(id).value = "");
-    document.getElementById("modalVisio").style.display = "flex";
-};
-
+document.getElementById("btnNewVisio").onclick = () => { ["vDate", "vEleve", "vSujet"].forEach(id => document.getElementById(id).value = ""); document.getElementById("modalVisio").style.display = "flex"; };
 document.getElementById("btnSaveVisio").onclick = () => {
     const data = { date: document.getElementById("vDate").value, eleve: document.getElementById("vEleve").value, sujet: document.getElementById("vSujet").value, statut: document.getElementById("vStatut").value, dateAjout: Date.now() };
     if (!data.eleve) return alert("Indique le nom de l'élève.");
