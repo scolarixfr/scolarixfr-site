@@ -4,38 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scolarix — Cours et Contrôles Lycée (Général, Techno & Pro)</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-    <div class="topbar">
-        <span>🎓 Espace Lycée : Voies Générale, Technologique & Professionnelle</span>
-        <a href="visio.html">📅 Réserver une aide aux devoirs en visio</a>
+    <div class="class-bar">
+        <span>Filières Lycée :</span>
+        <a href="#" class="class-pill" data-cat="lycee-gt">Voie Générale & Technologique</a>
+        <a href="#" class="class-pill" data-cat="lycee-pro">Voie Professionnelle (CAP & Bac Pro)</a>
     </div>
 
     <header class="navbar">
         <a href="index.html" class="logo">🎓 Scolarix</a>
         <div class="nav-links">
             <a href="index.html">Accueil</a>
-            <a href="ecole.html">École (CP-CM2)</a>
-            <a href="college.html">Collège (6e-3e)</a>
+            <a href="ecole.html">Primaire</a>
+            <a href="college.html">Collège</a>
             <a href="lycee.html" class="active">Lycée</a>
         </div>
         <a href="visio.html" class="btn-primary">Aide en visio</a>
     </header>
 
-    <section class="hero" style="padding: 3.5rem 6%;">
-        <span class="hero-badge">2nde, 1ère, Terminale • Général, Techno & Bac Pro</span>
-        <h1>Espace Lycée</h1>
-        <p>Méthodologie, fiches de synthèse et sujets types corrigés pour toutes les filières du lycée jusqu'au Baccalauréat.</p>
+    <section class="hero" style="padding: 3.5rem 5% 3rem;">
+        <span class="hero-badge">2nde, 1ère, Terminale • Voies Générale, Techno & Pro</span>
+        <h1>Cours et méthodologie pour le <span>Lycée</span></h1>
+        <p>Fiches de synthèse, méthodologie d'examen et sujets types corrigés pour réussir le Baccalauréat dans toutes les filières.</p>
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Filtrer par voie, classe ou matière (ex: Bac Pro, STMG, 2nde...)">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher une classe, une filière ou une matière (ex: Bac Pro, STMG, 2nde...)">
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" style="padding-top: 2rem;">
         <div class="filters">
-            <button class="filter-btn active" data-cat="tous">Toutes les voies</button>
+            <button class="filter-btn active" data-cat="tous">Toutes les filières</button>
             <button class="filter-btn" data-cat="lycee-gt">Voie Générale & Technologique</button>
             <button class="filter-btn" data-cat="lycee-pro">Voie Professionnelle (CAP / Bac Pro)</button>
         </div>
@@ -48,7 +49,7 @@
     <footer>
         <div class="footer-bottom" style="border:none; padding-top:0;">
             <span>© 2026 Scolarix — Tous droits réservés</span>
-            <a href="admin.html" style="color:#facc15; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
+            <a href="admin.html" style="color:#60a5fa; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
         </div>
     </footer>
 
@@ -86,20 +87,21 @@
                 return matchCat && matchKw;
             });
             if (filtres.length === 0) {
-                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem;">Aucun cours publié dans cette filière pour le moment.</p>`;
+                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">Aucun cours publié dans cette filière pour le moment.</p>`;
                 return;
             }
             filtres.forEach(c => {
-                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#fef08a; color:#1e293b;">📄 PDF</a>` : "";
-                box.innerHTML += `<div class="course-card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:#57534e; margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-sm" style="background:#1b4332; color:white; flex:1; text-align:center;">Lire le cours</a>${pdf}</div></div>`;
+                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#f8fafc; color:#0f172a;">📄 PDF</a>` : "";
+                box.innerHTML += `<div class="card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:var(--muted); margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-primary" style="flex:1; border-radius:10px; padding:0.55rem;">Lire le cours</a>${pdf}</div></div>`;
             });
         }
 
         document.getElementById("searchInput").addEventListener("keyup", afficher);
-        document.querySelectorAll(".filter-btn").forEach(b => {
-            b.addEventListener("click", () => {
+        document.querySelectorAll("[data-cat]").forEach(b => {
+            b.addEventListener("click", (e) => {
+                e.preventDefault();
                 document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
-                b.classList.add("active");
+                if (b.classList.contains("filter-btn")) b.classList.add("active");
                 catActive = b.dataset.cat;
                 afficher();
             });
