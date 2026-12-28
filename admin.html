@@ -3,114 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scolarix — Tableau de bord Administrateur</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <title>Scolarix — Centre de Contrôle Administrateur</title>
+    <link rel="stylesheet" href="style.css?v=4">
     <style>
-        .admin-wrapper { max-width: 1150px; margin: 2.5rem auto; padding: 0 5%; }
-        .login-card { max-width: 420px; margin: 5rem auto; background: white; padding: 2.5rem; border-radius: 16px; border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); }
-        .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
-        .kpi-box { background: white; padding: 1.5rem; border-radius: 14px; border: 2px solid var(--ink); box-shadow: 4px 4px 0px #cbd5e1; }
-        .kpi-box h3 { font-size: 2rem; color: var(--chalkboard); font-weight: 900; }
-        .kpi-box p { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
-        .table-box { background: white; border: 2px solid var(--ink); border-radius: 16px; overflow-x: auto; box-shadow: 5px 5px 0px #cbd5e1; }
+        .login-card { max-width: 420px; margin: 5rem auto; background: white; padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
+        .admin-layout { display: flex; min-height: calc(100vh - 76px); background: var(--ice); }
+        .sidebar { width: 250px; background: var(--navy); color: white; padding: 1.5rem 1rem; flex-shrink: 0; }
+        .side-btn { display: block; width: 100%; text-align: left; background: transparent; color: #cbd5e1; border: none; padding: 0.85rem 1rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-bottom: 0.4rem; transition: all 0.2s; }
+        .side-btn:hover, .side-btn.active { background: var(--blue); color: white; }
+        .main-panel { flex: 1; padding: 2.5rem 4%; overflow-x: auto; }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+        .kpi-box { background: white; padding: 1.4rem; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .kpi-box h3 { font-size: 2rem; color: var(--blue); font-weight: 800; }
+        .kpi-box p { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+        .table-box { background: white; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-top: 1rem; }
         table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
-        th { background: #f1f5f9; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; }
+        th, td { padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+        th { background: #f8fafc; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); }
+        .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .q-card { background: white; border: 1px solid var(--border); padding: 1.2rem; border-radius: 14px; text-decoration: none; color: var(--navy); font-weight: 700; transition: all 0.2s; }
+        .q-card:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+        @media (max-width: 768px) { .admin-layout { flex-direction: column; } .sidebar { width: 100%; display: flex; overflow-x: auto; gap: 0.5rem; } .side-btn { white-space: nowrap; } }
     </style>
 </head>
 <body>
 
     <header class="navbar">
-        <a href="index.html" class="logo">🎓 Scolarix <span style="font-size:0.9rem; background:#fef08a; padding:0.2rem 0.6rem; border-radius:6px; border:1px solid #1e293b;">ADMIN</span></a>
+        <a href="index.html" class="logo">🎓 Scolarix <span style="font-size:0.8rem; background:var(--blue-soft); color:var(--blue); padding:0.2rem 0.7rem; border-radius:50px;">ADMIN</span></a>
         <div style="display:flex; gap:0.8rem;">
-            <a href="index.html" class="btn-sm" style="background:white;">← Voir le site public</a>
-            <button id="btnLogout" class="btn-sm" style="background:#ef4444; color:white; display:none;">Déconnexion</button>
+            <a href="index.html" class="btn-sm" style="background:white; color:var(--navy);">← Site public</a>
+            <button id="btnLogout" class="btn-sm" style="background:#ef4444; color:white; border:none; display:none;">Déconnexion</button>
         </div>
     </header>
 
     <div id="loginView" class="login-card">
-        <h2 style="margin-bottom:0.5rem; color:var(--chalkboard);">Accès Réservé</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Connecte-toi pour gérer les cours et contrôles de Scolarix.</p>
-        <div class="form-group">
-            <label>Adresse e-mail</label>
-            <input type="email" id="adminEmail" value="contact.scolarix@gmail.com">
-        </div>
-        <div class="form-group">
-            <label>Mot de passe</label>
-            <input type="password" id="adminPass" placeholder="••••••••">
-        </div>
-        <button id="btnLogin" class="btn-primary" style="width:100%;">Se connecter au tableau de bord</button>
+        <h2 style="margin-bottom:0.5rem; color:var(--navy);">Connexion Administrateur</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Accédez au tableau de bord de gestion Scolarix.</p>
+        <div class="form-group"><label>Adresse e-mail</label><input type="email" id="adminEmail" value="contact.scolarix@gmail.com"></div>
+        <div class="form-group"><label>Mot de passe</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+        <button id="btnLogin" class="btn-primary" style="width:100%;">Se connecter</button>
     </div>
 
-    <div id="dashView" class="admin-wrapper" style="display:none;">
-        <div class="dash-header">
-            <div>
-                <h1 style="font-size:2rem; color:var(--chalkboard);">Tableau de bord des cours</h1>
-                <p style="color:var(--muted);">Ajoute, modifie ou supprime les fiches de révision de chaque niveau.</p>
+    <div id="dashView" class="admin-layout" style="display:none;">
+        <aside class="sidebar">
+            <button class="side-btn active" data-tab="tab-overview">📊 Vue d'ensemble</button>
+            <button class="side-btn" data-tab="tab-cours">📚 Mes Cours & PDF</button>
+            <button class="side-btn" data-tab="tab-scripts">🎬 Studio Vidéos</button>
+            <button class="side-btn" data-tab="tab-visio">💻 Suivi Visio</button>
+        </aside>
+
+        <main class="main-panel">
+            <div id="tab-overview" class="tab-section active">
+                <h1 style="margin-bottom:1.5rem; color:var(--navy);">Tableau de bord Scolarix</h1>
+                <div class="kpi-grid">
+                    <div class="kpi-box"><h3 id="statTotal">0</h3><p>Total Cours publiés</p></div>
+                    <div class="kpi-box"><h3 id="statEcole">0</h3><p>Fiches Primaire</p></div>
+                    <div class="kpi-box"><h3 id="statCollege">0</h3><p>Fiches Collège</p></div>
+                    <div class="kpi-box"><h3 id="statLycee">0</h3><p>Fiches Lycée</p></div>
+                    <div class="kpi-box"><h3 id="statScripts">0</h3><p>Scripts Vidéos</p></div>
+                    <div class="kpi-box"><h3 id="statVisio">0</h3><p>Séances Visio</p></div>
+                </div>
+                <h3 style="margin-bottom:1rem; color:var(--navy);">Accès rapides aux outils</h3>
+                <div class="quick-links">
+                    <a href="https://google.com" target="_blank" class="q-card">🎥 Google Vids</a>
+                    <a href="https://google.com" target="_blank" class="q-card">📁 Google Drive (PDF)</a>
+                    <a href="https://calendly.com" target="_blank" class="q-card">📅 Agenda Calendly</a>
+                    <a href="https://github.com" target="_blank" class="q-card">⚙️ Dépôt GitHub</a>
+                </div>
             </div>
-            <button id="btnNewCours" class="btn-primary" style="background:#1b4332;">+ Nouveau cours</button>
-        </div>
 
-        <div class="kpi-grid">
-            <div class="kpi-box"><h3 id="statTotal">0</h3><p>Total des cours publiés</p></div>
-            <div class="kpi-box"><h3 id="statEcole">0</h3><p>Fiches École (CP-CM2)</p></div>
-            <div class="kpi-box"><h3 id="statCollege">0</h3><p>Fiches Collège (6e-3e)</p></div>
-            <div class="kpi-box"><h3 id="statLycee">0</h3><p>Fiches Lycée (GT & Pro)</p></div>
-        </div>
+            <div id="tab-cours" class="tab-section">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                    <h2>Gestion des cours et PDF</h2>
+                    <button id="btnNewCours" class="btn-primary">+ Nouveau cours</button>
+                </div>
+                <input type="text" id="adminSearch" class="search-input" style="border-radius:10px;" placeholder="🔍 Rechercher un cours...">
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>Niveau</th><th>Titre</th><th>PDF</th><th style="text-align:right;">Actions</th></tr></thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-        <div style="margin-bottom:1.2rem;">
-            <input type="text" id="adminSearch" class="search-input" style="width:100%; border:2px solid var(--ink);" placeholder="🔍 Rechercher dans mes cours publiés...">
-        </div>
+            <div id="tab-scripts" class="tab-section">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                    <h2>Bloc-notes Scripts & Prompts Google Vids</h2>
+                    <button id="btnNewScript" class="btn-primary">+ Nouveau script</button>
+                </div>
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>Statut</th><th>Sujet</th><th>Contenu / Prompt</th><th style="text-align:right;">Actions</th></tr></thead>
+                        <tbody id="scriptsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-        <div class="table-box">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Niveau</th>
-                        <th>Titre du chapitre</th>
-                        <th>Contrôle PDF</th>
-                        <th style="text-align:right;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="adminTableBody"></tbody>
-            </table>
-        </div>
+            <div id="tab-visio" class="tab-section">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                    <h2>Suivi des séances en visio</h2>
+                    <button id="btnNewVisio" class="btn-primary">+ Ajouter une séance</button>
+                </div>
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>Date & Heure</th><th>Élève / Niveau</th><th>Chapitre</th><th>Statut</th><th style="text-align:right;">Actions</th></tr></thead>
+                        <tbody id="visioTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
     </div>
 
     <div id="modalCours" class="modal">
         <div class="modal-content">
-            <h2 id="modalTitle" style="margin-bottom:1rem; color:var(--chalkboard);">Publier un nouveau cours</h2>
+            <h2 id="modalTitle" style="margin-bottom:1rem;">Cours</h2>
             <input type="hidden" id="editId">
-            <div class="form-group">
-                <label>Page de destination (Cycle)</label>
-                <select id="cCategorie">
-                    <option value="ecole">École (CP - CM2)</option>
-                    <option value="college">Collège (6e - 3e)</option>
-                    <option value="lycee-gt">Lycée Général & Technologique</option>
-                    <option value="lycee-pro">Lycée Professionnel</option>
-                </select>
-            </div>
-            <div class="form-group"><label>Badge affiché (ex: Collège • 3e • Mathématiques)</label><input type="text" id="cBadge"></div>
-            <div class="form-group"><label>Titre du chapitre</label><input type="text" id="cTitre"></div>
-            <div class="form-group"><label>Courte description</label><input type="text" id="cDesc"></div>
-            <div class="form-group"><label>📘 L'essentiel du cours</label><textarea id="cLecon"></textarea></div>
-            <div class="form-group"><label>✏️ Exercices d'entraînement</label><textarea id="cExercices"></textarea></div>
-            <div class="form-group"><label>✅ Corrigés détaillés</label><textarea id="cCorriges"></textarea></div>
-            <div class="form-group"><label>📄 Lien du contrôle PDF (Google Drive ou lien direct)</label><input type="text" id="cPdf" placeholder="https://..."></div>
-            <div style="display:flex; gap:0.6rem; margin-top:1.5rem;">
-                <button id="btnSave" class="btn-primary" style="flex:1; background:#1b4332;">Enregistrer et publier</button>
-                <button id="btnCloseModal" class="btn-sm" style="background:#e2e8f0;">Annuler</button>
-            </div>
+            <div class="form-group"><label>Cycle</label><select id="cCategorie"><option value="ecole">Primaire (CP - CM2)</option><option value="college">Collège (6e - 3e)</option><option value="lycee-gt">Lycée Général & Techno</option><option value="lycee-pro">Lycée Pro</option></select></div>
+            <div class="form-group"><label>Badge (ex: Collège • 3e • Maths)</label><input type="text" id="cBadge"></div>
+            <div class="form-group"><label>Titre</label><input type="text" id="cTitre"></div>
+            <div class="form-group"><label>Description</label><input type="text" id="cDesc"></div>
+            <div class="form-group"><label>📘 Leçon</label><textarea id="cLecon"></textarea></div>
+            <div class="form-group"><label>✏️ Exercices</label><textarea id="cExercices"></textarea></div>
+            <div class="form-group"><label>✅ Corrigés</label><textarea id="cCorriges"></textarea></div>
+            <div class="form-group"><label>📄 Lien PDF</label><input type="text" id="cPdf" placeholder="https://..."></div>
+            <div style="display:flex; gap:0.6rem;"><button id="btnSave" class="btn-primary" style="flex:1;">Enregistrer</button><button class="btn-sm btn-close">Fermer</button></div>
         </div>
     </div>
 
-    <script>
-        const h = "https://" + "www.gstatic." + "com/firebasejs/10.12.0/";
-        document.write('<script src="' + h + 'firebase-app-compat.js"><\/script>');
-        document.write('<script src="' + h + 'firebase-auth-compat.js"><\/script>');
-        document.write('<script src="' + h + 'firebase-firestore-compat.js"><\/script>');
-    </script>
-    <script src="admin.js"></script>
-</body>
-</html>
+    <div id="modalScript" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom:1rem;">Script & Prompt Google Vids</h2>
+            <div class="form-group"><label>Sujet / Niveau</label><input type="text" id="sTitre"></div>
