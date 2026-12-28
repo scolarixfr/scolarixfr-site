@@ -4,42 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scolarix — Cours et Contrôles Collège (6e à la 3e)</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-    <div class="topbar">
-        <span>📘 Espace Collège : De la 6e à la 3e & Préparation Brevet</span>
-        <a href="visio.html">📅 Réserver une aide aux devoirs en visio</a>
+    <div class="class-bar">
+        <span>Classes Collège :</span>
+        <a href="#" class="class-pill" data-kw="6e">Sixième (6e)</a>
+        <a href="#" class="class-pill" data-kw="5e">Cinquième (5e)</a>
+        <a href="#" class="class-pill" data-kw="4e">Quatrième (4e)</a>
+        <a href="#" class="class-pill" data-kw="3e">Troisième (3e • Brevet)</a>
     </div>
 
     <header class="navbar">
         <a href="index.html" class="logo">🎓 Scolarix</a>
         <div class="nav-links">
             <a href="index.html">Accueil</a>
-            <a href="ecole.html">École (CP-CM2)</a>
-            <a href="college.html" class="active">Collège (6e-3e)</a>
+            <a href="ecole.html">Primaire</a>
+            <a href="college.html" class="active">Collège</a>
             <a href="lycee.html">Lycée</a>
         </div>
         <a href="visio.html" class="btn-primary">Aide en visio</a>
     </header>
 
-    <section class="hero" style="padding: 3.5rem 6%;">
-        <span class="hero-badge">Secondaire • 6e, 5e, 4e, 3e (Brevet)</span>
-        <h1>Espace Collège</h1>
-        <p>Fiches de révision claires, exercices corrigés pas à pas et contrôles blancs en PDF pour réussir tes évaluations et ton Brevet.</p>
+    <section class="hero" style="padding: 3.5rem 5% 3rem;">
+        <span class="hero-badge">Secondaire • De la 6e à la 3e & Préparation Brevet</span>
+        <h1>Cours et révisions pour le <span>Collège</span></h1>
+        <p>Maîtrise chaque chapitre avec nos fiches synthétiques, nos exercices corrigés et nos contrôles blancs en PDF.</p>
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Filtrer par classe ou chapitre (ex: 3e, équations, histoire...)">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher une classe ou un chapitre (ex: 3e, équations, histoire...)">
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" style="padding-top: 2rem;">
         <div class="filters">
             <button class="filter-btn active" data-kw="">Toutes les classes</button>
             <button class="filter-btn" data-kw="6e">6e</button>
             <button class="filter-btn" data-kw="5e">5e</button>
             <button class="filter-btn" data-kw="4e">4e</button>
             <button class="filter-btn" data-kw="3e">3e (Brevet)</button>
+            <button class="filter-btn" data-kw="Maths">📐 Maths</button>
+            <button class="filter-btn" data-kw="Français">✍️ Français</button>
+            <button class="filter-btn" data-kw="Histoire">🌍 Histoire-Géo</button>
         </div>
 
         <div class="courses-grid" id="coursesContainer">
@@ -50,7 +56,7 @@
     <footer>
         <div class="footer-bottom" style="border:none; padding-top:0;">
             <span>© 2026 Scolarix — Tous droits réservés</span>
-            <a href="admin.html" style="color:#facc15; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
+            <a href="admin.html" style="color:#60a5fa; text-decoration:none; font-weight:700;">🔒 Espace Administrateur</a>
         </div>
     </footer>
 
@@ -84,20 +90,21 @@
             box.innerHTML = "";
             const filtres = coursCycle.filter(c => (c.titre + c.badge + c.description).toLowerCase().includes(kw));
             if (filtres.length === 0) {
-                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem;">Aucun cours publié dans cette rubrique pour le moment.</p>`;
+                box.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">Aucun cours publié dans cette rubrique pour le moment.</p>`;
                 return;
             }
             filtres.forEach(c => {
-                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#fef08a; color:#1e293b;">📄 PDF</a>` : "";
-                box.innerHTML += `<div class="course-card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:#57534e; margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-sm" style="background:#1b4332; color:white; flex:1; text-align:center;">Lire le cours</a>${pdf}</div></div>`;
+                const pdf = (c.lienpdf && c.lienpdf.startsWith("http")) ? `<a href="${c.lienpdf}" target="_blank" class="btn-sm" style="background:#f8fafc; color:#0f172a;">📄 PDF</a>` : "";
+                box.innerHTML += `<div class="card"><div><span class="tag tag-${c.categorie}">${c.badge}</span><h3>${c.titre}</h3><p style="color:var(--muted); margin-top:0.5rem;">${c.description}</p></div><div class="card-actions"><a href="cours.html?id=${c.id}" class="btn-primary" style="flex:1; border-radius:10px; padding:0.55rem;">Lire le cours</a>${pdf}</div></div>`;
             });
         }
 
         document.getElementById("searchInput").addEventListener("keyup", afficher);
-        document.querySelectorAll(".filter-btn").forEach(b => {
-            b.addEventListener("click", () => {
+        document.querySelectorAll("[data-kw]").forEach(b => {
+            b.addEventListener("click", (e) => {
+                e.preventDefault();
                 document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
-                b.classList.add("active");
+                if (b.classList.contains("filter-btn")) b.classList.add("active");
                 document.getElementById("searchInput").value = b.dataset.kw;
                 afficher();
             });
