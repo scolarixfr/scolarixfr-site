@@ -91,15 +91,32 @@ document.getElementById("btnNewCours").onclick = () => {
 document.getElementById("btnSave").onclick = () => {
     const id = document.getElementById("editId").value;
     const data = {
-        categorie: document.getElementById("cCategorie").value, badge: document.getElementById("cBadge").value,
-        titre: document.getElementById("cTitre").value, description: document.getElementById("cDesc").value,
-        lecon: document.getElementById("cLecon").value, exercices: document.getElementById("cExercices").value,
-        corriges: document.getElementById("cCorriges").value, lienpdf: document.getElementById("cPdf").value, date: Date.now()
+        categorie: document.getElementById("cCategorie").value,
+        badge: document.getElementById("cBadge").value,
+        titre: document.getElementById("cTitre").value,
+        description: document.getElementById("cDesc").value,
+        lecon: document.getElementById("cLecon").value,
+        exercices: document.getElementById("cExercices").value,
+        corriges: document.getElementById("cCorriges").value,
+        lienpdf: document.getElementById("cPdf").value,
+        date: Date.now()
     };
-    if (!data.titre || !data.lecon) return alert("Remplis le titre et la leçon.");
+
+    if (!data.titre || !data.lecon) {
+        alert("Veuillez remplir au moins le titre et la leçon.");
+        return;
+    }
+
     const req = id ? db.collection("cours").doc(id).update(data) : db.collection("cours").add(data);
-    req.then(() => { document.getElementById("modalCours").style.display = "none"; chargerCours(); });
+    req.then(() => {
+        document.getElementById("modalCours").style.display = "none";
+        alert("✅ Cours publié avec succès !");
+        chargerCours();
+    }).catch((err) => {
+        alert("❌ Erreur Firebase : " + err.message);
+    });
 };
+
 
 function chargerScripts() {
     db.collection("scripts").orderBy("date", "desc").get().then(snap => {
